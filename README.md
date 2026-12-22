@@ -21,7 +21,7 @@ Ambas URLs retornan exactamente el mismo contenido.
 
 ### GET `/api/projects`
 
-Obtiene proyectos de Firestore ordenados por `updatedAt` (descendente).
+Obtiene proyectos de Firestore ordenados por `updatedAt` o, si el documento no lo tiene, `createdAt`, siempre descendente. El orden y el corte a `limit` se resuelven en la consulta (`orderBy` + `limit`); los documentos sin timestamps solo se incluyen si faltan cupos.
 
 **Query params opcionales:**
 - `limit` (number): cantidad de proyectos a devolver. Default: `50`, máximo: `200`.
@@ -89,11 +89,15 @@ Obtiene proyectos de Firestore ordenados por `updatedAt` (descendente).
 
 ```
 api_projects/
-├── .github/
-│   └── workflows/
-│      └── deploy-firebase.yml  # CI/CD automático (GitHub Actions)
-├── index.js                    # Cloud Function principal
-├── package.json                # Dependencias
+├── index.js                    # Cableado de la Cloud Function
+├── lib/
+│   ├── projectsMapper.js       # Parseo de query y mapeo de documento a proyecto
+│   └── projectsQuery.js        # Consulta Firestore, unión, orden y corte
+├── tests/                      # Tests unitarios con node:test y db falsa
+├── BLUEPRINT.md                # Contexto y comandos del proyecto
+├── docs/
+│   └── DECISIONS.md            # Decisiones del repo
+├── package.json                # Dependencias y scripts
 ├── firebase.json               # Configuración de Firebase
 ├── firestore.rules             # Reglas de seguridad de Firestore
 ├── firestore.indexes.json      # Índices de Firestore
@@ -108,6 +112,15 @@ api_projects/
 - **Firebase Firestore** - Base de datos NoSQL
 - **Firebase Hosting** - Hosting estático con rewrites
 - **CORS** - Habilitado para todas las origins
+
+## Tests
+
+```bash
+npm test
+```
+
+Corre los tests unitarios de `lib/` con `node:test` y una db falsa (no requiere `node_modules`).
+`npm run test:version` valida el contrato de `public/version.json`.
 
 ## Deployment
 
