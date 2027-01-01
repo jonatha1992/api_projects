@@ -1,5 +1,9 @@
 # BLUEPRINT — api_projects
 
+> **Dada de baja (01/01/2027, #41845):** el hosting redirige (302) la portada y `/api/**` a tecnofusion.dev.
+> No se borró nada. Para volver atrás, quitar `redirects` de `firebase.json` y reactivar la app en Control Apps.
+> El proyecto de Firebase `tecnofuision-it` sigue en uso por otras apps: no eliminarlo.
+
 ## Qué es
 Cloud Function de Firebase (Node 20, `firebase-admin` ^12, `firebase-functions` ^5) que expone
 `GET /api/projects` (`exports.getProjects`) con los proyectos de la colección `projects` de Firestore.
